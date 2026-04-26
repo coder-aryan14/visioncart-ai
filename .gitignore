@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+.DS_Store
+.streamlit/
+data/images_compressed/
+models/*.pkl
+*.pyc
+data/
+models/
