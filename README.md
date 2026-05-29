@@ -1,91 +1,205 @@
-# 🛒 VisionCart AI: Multi-Modal Intelligent E-commerce Engine
+# 🛒 VisionCart AI: Multi-Modal Intelligent E-Commerce Search Engine
 
-**VisionCart AI** is a next-generation intelligent search engine that leverages **OpenAI's CLIP (Contrastive Language-Image Pre-training)** architecture to enable seamless semantic retrieval through natural language (English/Hinglish) and image-based queries.
+## Overview
 
----
+VisionCart AI is an AI-powered multimodal product search engine designed to improve visual product discovery in e-commerce platforms. The system combines Computer Vision, Deep Learning, and Information Retrieval techniques to allow users to search products using both images and natural language queries.
 
-### 🚀 Key Features
-
-* **Multi-Modal Search:** Users can search for products using natural language descriptions or by uploading product photos.
-* **Hinglish Support:** Integrated translation middleware that handles regional and mixed-language queries like *"Lal formal shirt"* or *"Blue rang ki jeans"*.
-* **Semantic Steering:** A "Complete the Look" recommendation engine that uses **Vector Arithmetic** to suggest complementary fashion items.
-* **AI Analytics Dashboard:** An interactive **t-SNE visualization** that projects 5,750+ items from a 512-D latent space into a 2D cluster map to monitor AI behavior.
-* **ResilioGate Integration:** An adaptive API gateway that monitors system health, ensuring a low latency of **< 0.1s** and high throughput for real-time requests.
-* **Dynamic Filtering:** Real-time budget-based results using metadata-aware price filtering.
-* **Recently Viewed:** A personalized session history tracker powered by Streamlit state management.
+The project leverages OpenAI CLIP embeddings, U-Net image segmentation, semantic similarity search, and multilingual query understanding to deliver highly relevant product recommendations from a large-scale fashion dataset.
 
 ---
 
-### 🏗️ System Architecture & Workflow
+## Problem Statement
 
-The system operates on a dual-encoder architecture where images and text are mapped into a unified vector space.
+Traditional e-commerce search systems rely heavily on keyword matching, often failing to understand visual attributes such as style, texture, color combinations, and overall product appearance.
 
-1. **Data Ingestion:** Images are processed through a Vision Transformer (ViT), and text is processed through a Transformer-based Text Encoder.
-2. **Semantic Alignment:** CLIP minimizes the distance between related image-text pairs, allowing the system to "understand" visual concepts from text.
-3. **Recommendation Logic:** To suggest pairings, we calculate a "Steering Vector":
-   $$V_{steer} = (0.4 \times V_{query}) + (0.6 \times V_{pairing\_target})$$
-4. **Resiliency:** The **ResilioGate** layer acts as a performance buffer, tracking API latency and system load during high-concurrency searches.
+VisionCart AI addresses this limitation by enabling:
 
----
-
-### 🔬 Methodology & Core Logic
-
-#### 1. Image Segmentation (U-Net)
-For optimized search, we use a **U-Net architecture** for background removal and object segmentation. This ensures the CLIP extractor focuses only on the product features, reducing noise from the background.
-
-
-#### 2. Dimensionality Reduction (t-SNE)
-Since CLIP vectors are 512-dimensional, they are impossible to visualize directly. We use **t-SNE (t-Distributed Stochastic Neighbor Embedding)** to compress these into 2D coordinates while preserving the local structure of the data.
-
-
-#### 3. Cross-Lingual Translation
-We implement a **Translation Middleware** that detects non-English tokens and converts them into English before embedding. This allows the model to perform "Zero-Shot" retrieval for Hinglish queries.
+* Image-to-Image Search
+* Text-to-Image Search
+* Multilingual Product Queries
+* Semantic Product Recommendations
+* Visual Similarity Retrieval
 
 ---
 
-### 🛠️ Tech Stack
+## Key Features
 
-* **AI Model:** OpenAI CLIP (ViT-B/32) & PyTorch
-* **Frontend:** Streamlit (Custom Dark Glassmorphism UI)
-* **Analytics:** Plotly, Scikit-Learn (t-SNE)
-* **Middleware:** Googletrans API & NumPy
-* **System Gateway:** ResilioGate Performance Monitoring
+### Multi-Modal Search
+
+Search products using:
+
+* Product Images
+* Natural Language Queries
+* Hinglish Queries
+
+Examples:
+
+* "Black oversized hoodie"
+* "Blue rang ki jeans"
+* Upload a fashion image directly
 
 ---
 
-### 📂 Repository Structure
+### U-Net Based Product Segmentation
 
-```text
-VisionCart-AI/
-├── app/                # Feature extraction & Core AI logic
-├── data/               # Product Dataset (Compressed Images)
-├── models/             # Pre-computed Feature Index (.pkl)
-├── main.py             # Streamlit Application & Search Logic
-├── analytics.py        # Dashboard & Visualization Logic
-└── requirements.txt    # Project Dependencies
+A U-Net segmentation pipeline removes irrelevant background information before feature extraction.
 
+Benefits:
 
-📊 Performance Metrics
-Search Latency: Average 0.074s per request.
+* Reduced visual noise
+* Improved retrieval quality
+* Better feature representation
 
-Retrieval Accuracy: High semantic relevance across 5,750+ unique items.
+---
 
-Throughput: Capable of handling 100 Req/sec via ResilioGate optimization.
+### CLIP Semantic Retrieval
 
-Clustering Quality: Clear category separation in the latent space.
+OpenAI CLIP (ViT-B/32) is used to map images and text into a shared semantic embedding space.
 
-🔮 Future Roadmap
-Voice Search Integration: Adding STT (Speech-to-Text) for hands-free shopping.
+This allows:
 
-Virtual Try-On: Implementing GANs for realistic garment overlay on user photos.
+* Image ↔ Image matching
+* Text ↔ Image matching
+* Cross-modal retrieval
 
-Vector Database Migration: Moving from Pickle to FAISS/Milvus for million-scale product indexing.
+---
 
-👥 Team Members
-Shriya Rane — Lead Developer (AI Integration & Logic)
+### Intelligent Recommendations
 
-Aryan Khedulkar — Backend & Data Engineer
+A semantic steering engine generates complementary fashion recommendations using vector arithmetic.
 
-Anshul Shembekar — System Architecture & Documentation
+Examples:
 
-Raj Nakoriya — UI/UX Design & Testing
+* Shirt → Matching Jeans
+* Hoodie → Matching Sneakers
+* Jacket → Coordinated Outfit Suggestions
+
+---
+
+### AI Analytics Dashboard
+
+Interactive t-SNE visualization projects high-dimensional embeddings into a 2D latent space.
+
+Benefits:
+
+* Embedding inspection
+* Cluster analysis
+* Feature distribution monitoring
+
+---
+
+### Real-Time Filtering
+
+Supports:
+
+* Budget Filtering
+* Product Exploration
+* Recently Viewed History
+* Personalized Search Experience
+
+---
+
+## Dataset
+
+* 5,750+ Fashion Product Images
+* Multiple Categories
+* Product Metadata Integration
+* Image Compression Pipeline
+
+---
+
+## System Architecture
+
+User Query
+↓
+Image/Text Input
+↓
+U-Net Segmentation
+↓
+CLIP Feature Extraction
+↓
+512-D Embedding Generation
+↓
+Similarity Matching
+↓
+Recommendation Engine
+↓
+Search Results
+
+---
+
+## Tech Stack
+
+### AI / Machine Learning
+
+* PyTorch
+* OpenAI CLIP
+* U-Net
+* OpenCV
+* NumPy
+* Scikit-Learn
+
+### Retrieval & Analytics
+
+* FAISS
+* t-SNE
+* Plotly
+
+### Frontend
+
+* Streamlit
+
+### Middleware
+
+* Google Translate API
+* Custom Search Engine Pipeline
+
+---
+
+## Performance Metrics
+
+| Metric                | Result            |
+| --------------------- | ----------------- |
+| Dataset Size          | 5,750+ Products   |
+| Search Latency        | < 0.1s            |
+| Retrieval Type        | Multi-Modal       |
+| Embedding Dimension   | 512               |
+| Recommendation Engine | Semantic Steering |
+
+---
+
+## Research Contribution
+
+This project was developed as part of a research initiative:
+
+"Design a Smart Optimized Search Engine for E-Commerce Using U-Net Based Image Segmentation"
+
+The work focuses on improving image-based product retrieval through segmentation-driven feature extraction and similarity matching techniques.
+
+---
+
+## Future Improvements
+
+* Voice Search Integration
+* Virtual Try-On System
+* FAISS/Milvus Vector Database Migration
+* Mobile Application Support
+* Personalized Recommendation Engine
+* Large Scale Product Indexing
+
+---
+
+## Team
+
+* Shriya Rane
+* Aryan Khedulkar
+* Anshul Shembekar
+* Raj Nakoriya
+
+---
+
+## Author
+
+Aryan Khedulkar
+
+Aspiring AI/ML Engineer | Computer Vision | Deep Learning
